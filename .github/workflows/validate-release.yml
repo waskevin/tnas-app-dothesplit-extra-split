@@ -1,0 +1,30 @@
+name: Validate release materials
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify package assets and manifest
+        shell: bash
+        run: |
+          test -f manifest.json
+          test -f SHA256SUMS
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          m=json.loads(Path("manifest.json").read_text())
+          assert {r.get("platform") for r in m.get("records", [])} == {"aarch64", "x86_64"}
+          for r in m["records"]:
+              p=Path(r["path"])
+              assert p.exists(), p
+              assert hashlib.sha256(p.read_bytes()).hexdigest() == r["sha256"], p
+          PY
