@@ -1,0 +1,21 @@
+{
+  "base_id": "dothesplit-extra-tnas",
+  "version": "1.0.0",
+  "records": [
+    {
+      "platform": "aarch64",
+      "app_id": "dothesplit-extra-tnas-arm64",
+      "path": "dothesplit-extra-tnas_aarch64_1.0.0.tar.gz",
+      "sha256": "2e36e03f52f9af2ea38523982a41f666dabc67e8fd34945457967a74928b123a"
+    },
+    {
+      "platform": "x86_64",
+      "app_id": "dothesplit-extra-tnas-x86_64",
+      "path": "dothesplit-extra-tnas_x86_64_1.0.0.tar.gz",
+      "sha256": "e1569d50d7fd73ee735273ca5a19758811bdd7a4c423359b9e96d486f13c62a6"
+    }
+  ],
+  "status": "offline_split_package_prepared",
+  "source_archives_untouched": true,
+  "terramaster_submission": false
+}
